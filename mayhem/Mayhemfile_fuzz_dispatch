@@ -1,0 +1,9 @@
+project: savantenvs/pslab-firmware
+target: fuzz_dispatch
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_dispatch/testsuite
+cmds:
+  - cmd: /mayhem/build-mayhem/fuzz_dispatch @@
+    afl: true
+    timeout: 5
